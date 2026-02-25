@@ -1,0 +1,8 @@
+django>=4.2,<5.0
+daphne>=4.0
+channels>=4.0
+django-cors-headers>=4.3
+opencv-python>=4.8
+ultralytics>=8.0
+numpy>=1.26
+python-dotenv>=1.0

@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  backend:
+    build: .
+    volumes:
+      - .:/app
+      - sqlite_data:/app/data
+    environment:
+      - DJANGO_SECRET_KEY=change-this-in-production
+      - DJANGO_DEBUG=True
+      - VIDEO_SOURCE=v1.mp4
+      - MODEL_WEIGHTS=yolov8n.pt
+      - INFER_INTERVAL=1.0
+    ports:
+      - "8000:8000"
+
+  # Optional: Redis for production channel layer
+  # Uncomment below and update settings.py to use RedisChannelLayer
+  # redis:
+  #   image: redis:7-alpine
+  #   restart: always
+  #   ports:
+  #     - "6379:6379"
+
+volumes:
+  sqlite_data:
